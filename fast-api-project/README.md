@@ -17,25 +17,25 @@
 ## Cluster Connection String
 
 ```text
-mongodb+srv://pattanaikdebasnana_db_user:<db_password>@mongodb-fastapi.67pak0u.mongodb.net/?appName=mongodb-fastapi
+mongodb+srv://<db_user>:<db_password>:<db_password>@mongodb-fastapi.67pak0u.mongodb.net/?appName=mongodb-fastapi
 ```
 
 ### Username
 
 ```text
-pattanaikdebasnana_db_user
+<db_user>
 ```
 
 ### Password
 
 ```text
-pattanaik
+<db_password>
 ```
 
 ### Connection String
 
 ```text
-mongodb+srv://pattanaikdebasnana_db_user:pattanaik@mongodb-fastapi.67pak0u.mongodb.net/
+mongodb+srv://<db_user>:<db_password>@mongodb-fastapi.67pak0u.mongodb.net/
 ```
 
 ### Sample Database
