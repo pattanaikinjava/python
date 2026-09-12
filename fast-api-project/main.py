@@ -3,8 +3,10 @@ from fastapi import FastAPI, HTTPException, status
 from app.schemas import LoginRequest, TokenResponse
 from app.security import create_access_token
 from app.config import settings
+from fastapi import FastAPI, HTTPException, status
+from app.database import ping_database
 
-app = FastAPI(title="FastAPI")
+app = FastAPI(title="FastAPI + MongoDB Compass")
 
 
 @app.get("/")
@@ -43,3 +45,10 @@ def login(payload: LoginRequest):
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Invalid credentials"
     )
+
+@app.get("/health/db")
+async def check_db_connection():
+    is_connected = await ping_database()
+    if is_connected:
+        return {"status": "online", "message":  "Successfully connected to MongoDB Atlas!"}
+    raise HTTPException(status_code=503, detail="Local MongoDB connection failed.")

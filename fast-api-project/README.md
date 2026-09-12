@@ -37,7 +37,6 @@ mongodb+srv://<db_user>:<db_password>:<db_password>@mongodb-fastapi.67pak0u.mong
 ```text
 mongodb+srv://<db_user>:<db_password>@mongodb-fastapi.67pak0u.mongodb.net/
 ```
-
 ### Sample Database
 
 ```text
@@ -181,3 +180,10 @@ http://127.0.0.1:8000/redoc
 * Always create a **virtual environment** for each Python project.
 * Use `uvicorn main:app --reload` during development for automatic server reloading.
 * MongoDB Atlas provides a cloud-hosted MongoDB database that can be connected using the MongoDB connection string.
+
+
+# 9. Install pymongo
+& "C:\Users\LENOVO\AppData\Roaming\Python\Scripts\uv.exe" add motor pymongo
+
+# 9. Mongodb Atlas
+https://cloud.mongodb.com/v2#/org/6a5b110585cf74c924b107ce/projects

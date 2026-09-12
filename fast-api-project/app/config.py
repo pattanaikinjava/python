@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     USER_NAME: str
     PASSWORD: str
     DUMMY_MESSAGE: str = "Baahubali"
+    MONGODB_URL: str
+    DATABASE_NAME: str
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
