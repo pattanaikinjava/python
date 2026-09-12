@@ -1,26 +1,45 @@
-from contextlib import nullcontext
+import uuid
+from fastapi import FastAPI, HTTPException, status
+from app.schemas import LoginRequest, TokenResponse
+from app.security import create_access_token
+from app.config import settings
 
-from fastapi import FastAPI
-
-app = FastAPI()
+app = FastAPI(title="FastAPI")
 
 
 @app.get("/")
 def read_root():
     return {"Hello": "World"}
 
+
+@app.get("/get/random-id")
+def generate_random_id():
+    # Note: uuid4 returns a 128-bit integer string/UUID object.
+    # str(uuid.uuid4()) is recommended for standard token/ID strings.
+    return str(uuid.uuid4())
+
+
 @app.get("/name/{parameter}")
 def get_name(parameter: int):
-   name = None
+    name = "Unknown"
+    if parameter == 1:
+        name = settings.DUMMY_MESSAGE
 
-   if parameter == 1:
-       name = "Debasnana Pattanaik!"
-
-   return {
-        "name": f"Hello, {name}"
-    }
+    return {"name": f"hello, {name}!"}
 
 
 @app.get("/items/{item_id}")
 def read_item(item_id: int, q: str | None = None):
     return {"item_id": item_id, "q": q}
+
+
+@app.post("/login", response_model=TokenResponse)
+def login(payload: LoginRequest):
+    if payload.username == settings.USER_NAME and payload.password == settings.PASSWORD:
+        token = create_access_token(payload.username)
+        return TokenResponse(access_token=token)
+
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Invalid credentials"
+    )
