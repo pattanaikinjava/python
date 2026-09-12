@@ -37,7 +37,7 @@ mongodb+srv://<db_user>:<db_password>:<db_password>@mongodb-fastapi.67pak0u.mong
 ```text
 mongodb+srv://<db_user>:<db_password>@mongodb-fastapi.67pak0u.mongodb.net/
 ```
-### Sample Database
+### Sample Database 
 
 ```text
 sample_mflix
